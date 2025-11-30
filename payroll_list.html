@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Payroll List</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <h2>Payroll List</h2>
+
+    <!-- Button chuyển trang -->
+    <div style="text-align: right; margin-bottom: 15px;">
+        <button onclick="window.location.href='employee_list.html'">Go to Employee</button>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-box">
+        <select id="filterField">
+            <option value="">-- Chọn trường --</option>
+            <option value="id">Mã</option>
+            <option value="employeeName">Tên Nhân Viên</option>
+            <option value="position">Chức Vụ</option>
+            <option value="workDays">Ngày Công</option>
+            <option value="salary">Lương</option>
+        </select>
+
+        <input type="text" id="filterInput" placeholder="Nhập từ khoá..." />
+
+        <button onclick="renderPayroll()">Search</button>
+        <button onclick="resetFilter()">Clear</button>
+    </div>
+
+    <!-- Payroll Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Tên Nhân Viên</th>
+                <th>Ngày Sinh</th>
+                <th>Chức Vụ</th>
+                <th>Ngày Công</th>
+                <th>Lương</th>
+                <th>Phụ Cấp</th>
+                <th>Ngày Chấm</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="payrollTableBody"></tbody>
+    </table>
+
+    <script src="js/app.js"></script>
+
+    <script>
+    function renderPayroll() {
+        let list = getPayroll();
+
+        const field = document.getElementById("filterField").value;
+        const keyword = document.getElementById("filterInput").value;
+
+        list = filterList(list, field, keyword);
+
+        let tbody = document.getElementById("payrollTableBody");
+        tbody.innerHTML = "";
+
+        list.forEach(p => {
+            // JOIN với employee
+            const emp = getEmployeeById(p.id);
+
+            let tr = document.createElement("tr");
+
+            tr.innerHTML = `
+                <td>${p.id}</td>
+                
+                <td>${emp ? emp.name : "(Không có)"}</td>
+                <td>${emp ? emp.birthday : ""}</td>
+                <td>${emp ? emp.position : ""}</td>
+
+                <td>${p.workDays}</td>
+                <td>${p.salary}</td>
+                <td>${p.bonus}</td>
+                <td>${p.checkDate}</td>
+
+                <td>
+                    <button class="edit-btn" onclick="goEdit(${p.id})">✏️</button>
+                    <button class="delete-btn" onclick="goDelete(${p.id})">🗑️</button>
+                </td>
+            `;
+
+            tbody.appendChild(tr);
+        });
+    }
+
+    function goEdit(id) {
+        window.location.href = `payroll_edit.html?id=${id}`;
+    }
+
+    function goDelete(id) {
+        window.location.href = `payroll_delete.html?id=${id}`;
+    }
+
+    function resetFilter() {
+        document.getElementById("filterField").value = "";
+        document.getElementById("filterInput").value = "";
+        renderPayroll();
+    }
+
+    // Render lần đầu
+    renderPayroll();
+</script>
+
+
+</body>
+</html>

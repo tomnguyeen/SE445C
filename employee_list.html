@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Employee List</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <h2>Employee List</h2>
+
+    <!-- Button chuyển trang -->
+    <div style="text-align: right; margin-bottom: 15px;">
+        <button onclick="window.location.href='payroll_list.html'">Go to Payroll</button>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-box">
+        <select id="filterField">
+            <option value="">-- Chọn trường --</option>
+            <option value="id">Mã NV</option>
+            <option value="name">Tên</option>
+            <option value="gender">Giới tính</option>
+            <option value="department">Phòng ban</option>
+            <option value="position">Chức vụ</option>
+        </select>
+
+        <input type="text" id="filterInput" placeholder="Nhập từ khoá..." />
+
+        <button onclick="renderEmployees()">Search</button>
+        <button onclick="resetFilter()">Clear</button>
+    </div>
+
+    <!-- Table Employee -->
+    <table>
+        <thead>
+            <tr>
+                <th>Mã NV</th>
+                <th>Họ Tên</th>
+                <th>Ngày Sinh</th>
+                <th>Giới Tính</th>
+                <th>Quê Quán</th>
+                <th>Hôn Nhân</th>
+                <th>CCCD</th>
+                <th>SĐT</th>
+                <th>Loại NV</th>
+                <th>Phòng Ban</th>
+                <th>Chức Vụ</th>
+                <th>Tình Trạng</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="employeeTableBody"></tbody>
+    </table>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        function renderEmployees() {
+            let list = getEmployees();
+
+            // filter
+            const field = document.getElementById("filterField").value;
+            const keyword = document.getElementById("filterInput").value;
+            list = filterList(list, field, keyword);
+
+            let tbody = document.getElementById("employeeTableBody");
+            tbody.innerHTML = "";
+
+            list.forEach(emp => {
+                let tr = document.createElement("tr");
+
+                tr.innerHTML = `
+                    <td>${emp.id}</td>
+                    <td>${emp.name}</td>
+                    <td>${emp.birthday}</td>
+                    <td>${emp.gender}</td>
+                    <td>${emp.hometown}</td>
+                    <td>${emp.marital}</td>
+                    <td>${emp.cccd}</td>
+                    <td>${emp.phone}</td>
+                    <td>${emp.jobType}</td>
+                    <td>${emp.department}</td>
+                    <td>${emp.position}</td>
+                    <td>${emp.status}</td>
+
+                    <td>
+                        <button class="edit-btn" onclick="goEdit(${emp.id})">✏️</button>
+                        <button class="delete-btn" onclick="goDelete(${emp.id})">🗑️</button>
+                    </td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function goEdit(id) {
+            window.location.href = `employee_edit.html?id=${id}`;
+        }
+
+        function goDelete(id) {
+            window.location.href = `employee_delete.html?id=${id}`;
+        }
+
+        function resetFilter() {
+            document.getElementById("filterField").value = "";
+            document.getElementById("filterInput").value = "";
+            renderEmployees();
+        }
+
+        // render lần đầu
+        renderEmployees();
+    </script>
+
+</body>
+</html>

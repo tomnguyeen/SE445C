@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Delete Employee</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <h2>Delete Employee</h2>
+
+    <div class="form-container delete-mode">
+
+        <!-- Thông báo -->
+        <p class="warning-text">Are you sure you want to delete this employee?</p>
+
+        <div class="form-grid">
+            <label>Mã Nhân Viên</label>
+            <input id="id" disabled />
+
+            <label>Họ Tên Nhân Viên</label>
+            <input id="name" disabled />
+
+            <label>Ngày Sinh</label>
+            <input id="birthday" disabled />
+
+            <label>Giới Tính</label>
+            <input id="gender" disabled />
+
+            <label>Quê Quán</label>
+            <input id="hometown" disabled />
+
+            <label>Hôn Nhân</label>
+            <input id="marital" disabled />
+
+            <label>CCCD</label>
+            <input id="cccd" disabled />
+
+            <label>SĐT</label>
+            <input id="phone" disabled />
+
+            <label>Loại Nhân Viên</label>
+            <input id="jobType" disabled />
+
+            <label>Phòng Ban</label>
+            <input id="department" disabled />
+
+            <label>Chức Vụ</label>
+            <input id="position" disabled />
+
+            <label>Tình Trạng</label>
+            <input id="status" disabled />
+        </div>
+
+        <div class="button-row">
+            <button onclick="goBack()">Cancel</button>
+            <button class="danger" onclick="confirmDelete()">Delete</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+
+        let emp = null;
+
+        function loadData() {
+            const id = getQueryParam("id");
+            emp = getEmployeeById(id);
+
+            if (!emp) {
+                alert("Không tìm thấy nhân viên!");
+                return;
+            }
+
+            // Gán dữ liệu vào ô input
+            document.getElementById("id").value = emp.id;
+            document.getElementById("name").value = emp.name;
+            document.getElementById("birthday").value = emp.birthday;
+            document.getElementById("gender").value = emp.gender;
+            document.getElementById("hometown").value = emp.hometown;
+            document.getElementById("marital").value = emp.marital;
+            document.getElementById("cccd").value = emp.cccd;
+            document.getElementById("phone").value = emp.phone;
+            document.getElementById("jobType").value = emp.jobType;
+            document.getElementById("department").value = emp.department;
+            document.getElementById("position").value = emp.position;
+            document.getElementById("status").value = emp.status;
+        }
+
+        function confirmDelete() {
+            deleteEmployee(emp.id);
+            alert("Đã xoá nhân viên!");
+            window.location.href = "employee_list.html";
+        }
+
+        function goBack() {
+            window.location.href = "employee_list.html";
+        }
+
+        loadData();
+
+    </script>
+
+</body>
+</html>
